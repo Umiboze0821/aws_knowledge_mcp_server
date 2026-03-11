@@ -49,6 +49,8 @@ Resources:
         AllowOrigins: ["*"]
         AllowHeaders: ["content-type", "x-origin-verify"]
         AllowMethods: ["GET", "POST", "OPTIONS"]
+      Tags:
+        AppId: APL-6
 
   # ======================
   # search (+ health / options)
@@ -81,6 +83,8 @@ Resources:
             ApiId: !Ref HttpApi
             Path: /api/{proxy+}
             Method: OPTIONS
+      Tags:
+        AppId: APL-6
 
   # ======================
   # read
@@ -101,6 +105,8 @@ Resources:
             ApiId: !Ref HttpApi
             Path: /api/read
             Method: POST
+      Tags:
+        AppId: APL-6
 
   # ======================
   # recommend
@@ -121,6 +127,8 @@ Resources:
             ApiId: !Ref HttpApi
             Path: /api/recommend
             Method: POST
+      Tags:
+        AppId: APL-6
 
   # ======================
   # list_regions
@@ -141,6 +149,8 @@ Resources:
             ApiId: !Ref HttpApi
             Path: /api/list_regions
             Method: POST
+      Tags:
+        AppId: APL-6
 
   # ======================
   # get_regional_availability
@@ -161,6 +171,8 @@ Resources:
             ApiId: !Ref HttpApi
             Path: /api/get_regional_availability
             Method: POST
+      Tags:
+        AppId: APL-6
 
   # ======================
   # S3 (Web)
@@ -177,6 +189,9 @@ Resources:
         BlockPublicPolicy: true
         IgnorePublicAcls: true
         RestrictPublicBuckets: true
+      Tags:
+        - Key: AppId
+          Value: APL-6
 
   WebBucketPolicy:
     Type: AWS::S3::BucketPolicy
@@ -211,6 +226,7 @@ Resources:
     Type: AWS::CloudFront::Distribution
     Properties:
       DistributionConfig:
+        Comment: AWS Knowledge MCP Server
         Enabled: true
         DefaultRootObject: index.html
         HttpVersion: http2
@@ -255,6 +271,9 @@ Resources:
           - ErrorCode: 404
             ResponseCode: 200
             ResponsePagePath: /index.html
+      Tags:
+        - Key: AppId
+          Value: APL-6
 
 Outputs:
   WebUrl:

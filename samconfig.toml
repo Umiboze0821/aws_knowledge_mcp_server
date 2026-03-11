@@ -1,0 +1,15 @@
+version = 0.1
+
+[default]
+[default.global.parameter]
+stack_name = "AWS-Knowledge-MCP-Server"
+
+[default.build.parameters]
+cached = true
+parallel = true
+
+[default.deploy]
+[default.deploy.parameters]
+capabilities = ["CAPABILITY_IAM"]
+confirm_changeset = true
+resolve_s3 = true
