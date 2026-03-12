@@ -83,8 +83,18 @@ Resources:
             ApiId: !Ref HttpApi
             Path: /api/{proxy+}
             Method: OPTIONS
+      LoggingConfig:
+        LogGroup: !Ref SearchFuncLog
       Tags:
         AppId: APL-6
+  SearchFuncLog:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupClass: INFREQUENT_ACCESS 
+      RetentionInDays: 14
+      Tags: 
+        - Key: AppId
+          Value: APL-6
 
   # ======================
   # read
@@ -105,8 +115,18 @@ Resources:
             ApiId: !Ref HttpApi
             Path: /api/read
             Method: POST
+      LoggingConfig:
+        LogGroup: !Ref ReadFuncLog
       Tags:
         AppId: APL-6
+  ReadFuncLog:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupClass: INFREQUENT_ACCESS 
+      RetentionInDays: 14
+      Tags: 
+        - Key: AppId
+          Value: APL-6
 
   # ======================
   # recommend
@@ -127,8 +147,18 @@ Resources:
             ApiId: !Ref HttpApi
             Path: /api/recommend
             Method: POST
+      LoggingConfig:
+        LogGroup: !Ref RecommendFuncLog
       Tags:
         AppId: APL-6
+  RecommendFuncLog:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupClass: INFREQUENT_ACCESS 
+      RetentionInDays: 14
+      Tags: 
+        - Key: AppId
+          Value: APL-6
 
   # ======================
   # list_regions
@@ -149,9 +179,19 @@ Resources:
             ApiId: !Ref HttpApi
             Path: /api/list_regions
             Method: POST
+      LoggingConfig:
+        LogGroup: !Ref ListRegionsFuncLog
       Tags:
         AppId: APL-6
-
+  ListRegionsFuncLog:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupClass: INFREQUENT_ACCESS 
+      RetentionInDays: 14
+      Tags: 
+        - Key: AppId
+          Value: APL-6
+  
   # ======================
   # get_regional_availability
   # ======================
@@ -171,8 +211,18 @@ Resources:
             ApiId: !Ref HttpApi
             Path: /api/get_regional_availability
             Method: POST
+      LoggingConfig:
+        LogGroup: !Ref GetRegionalAvailabilityFuncLog
       Tags:
         AppId: APL-6
+  GetRegionalAvailabilityFuncLog:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupClass: INFREQUENT_ACCESS 
+      RetentionInDays: 14
+      Tags: 
+        - Key: AppId
+          Value: APL-6
 
   # ======================
   # S3 (Web)

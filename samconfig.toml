@@ -1,7 +1,7 @@
 version = 0.1
 
 [default]
-[default.global.parameter]
+[default.global.parameters]
 stack_name = "AWS-Knowledge-MCP-Server"
 
 [default.build.parameters]
